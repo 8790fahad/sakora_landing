@@ -134,7 +134,7 @@ export function homeJsonLd() {
             name: "How much does Sakora cost?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Starter is ₦4,000 a month, Growth is ₦12,000, and Business is ₦20,000. You can pay for 1, 12, 24, or 48 months. A longer term costs less per month. You pay with Squad from Billing.",
+              text: "Starter is ₦4,000 a month, Growth is ₦12,000, and Business is ₦20,000. You can pay for 1, 6, 12, 24, or 48 months. Discounts start at 12 months. You pay with Squad from Billing.",
             },
           },
         ],

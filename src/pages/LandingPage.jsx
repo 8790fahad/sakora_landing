@@ -79,6 +79,7 @@ const STORIES = [
 
 const TERMS = [
   { months: 1, label: "1 month" },
+  { months: 6, label: "6 months" },
   { months: 12, label: "12 months" },
   { months: 24, label: "24 months" },
   { months: 48, label: "48 months", bestValue: true },
@@ -87,7 +88,7 @@ const TERMS = [
 const naira = (amount) => `₦${Number(amount || 0).toLocaleString("en-NG")}`;
 
 const quoteTerm = (price, months) => {
-  const payMonths = months === 12 ? 10 : months === 24 ? 18 : months === 48 ? 32 : 1;
+  const payMonths = { 12: 10, 24: 18, 48: 32 }[months] ?? months;
   const listPrice = price * months;
   const amount = price * payMonths;
   const save = Math.max(0, listPrice - amount);
@@ -594,8 +595,8 @@ const LandingPage = () => {
               <summary>How much does Sakora cost?</summary>
               <p>
                 Starter is ₦4,000 a month, Growth is ₦12,000, and Business is
-                ₦20,000. You can pay for 1, 12, 24, or 48 months. A longer term
-                costs less per month, and you pay with Squad from Billing in the app.
+                ₦20,000. You can pay for 1, 6, 12, 24, or 48 months. Discounts
+                start at 12 months. Pay with Squad from Billing in the app.
               </p>
             </details>
           </div>
